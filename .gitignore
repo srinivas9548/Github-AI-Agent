@@ -1,3 +1,6 @@
 .env
 node_modules/
 chat-history.json
+.DS_Store
+AI-GitHub-Agent-Guide.pdf
+.claude/
