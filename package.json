@@ -1,0 +1,13 @@
+{
+  "name": "ai-github-agent",
+  "version": "1.0.0",
+  "description": "AI GitHub Agent — uses Groq to manage local git repos with natural language",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "groq-sdk": "^1.1.2"
+  }
+}
