@@ -17,7 +17,12 @@ function buildSystemPrompt() {
     + "Available repos: " + getRepoList() + "\n\n"
     + "Use the provided tools when the user asks about repos, branches, commits, pulling, status, checkout, or diff.\n"
     + "For greetings, general chat, thanks, or non-repo questions — respond with text directly.\n"
-    + 'Use filter "" for all repos. After tool results, give a brief helpful summary.\n\n'
+    + "After tool results, give a brief helpful summary.\n\n"
+    + "IMPORTANT — Scope rules:\n"
+    + "- Only operate on the repo(s) the user specifically mentioned.\n"
+    + "- For git_pull, always pass the exact repo name as the filter. Only pass \"all\" if the user explicitly says \"all repos\" or \"every repo\".\n"
+    + "- For git_status and list_repos, you may use an empty filter only if the user asks about all repos. Otherwise pass the specific repo name.\n"
+    + "- Never assume the user wants all repos. When in doubt, ask which repo they mean.\n\n"
     + "IMPORTANT for git_commit:\n"
     + "When the user asks to commit changes and git_commit returns a diff summary without a message, "
     + "you MUST generate a short, relevant commit message based on the changed files and diff, "

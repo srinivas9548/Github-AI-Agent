@@ -50,7 +50,7 @@ function clearMenu(lineCount) {
   }
 }
 
-var placeholder = "Type a message or / for commands";
+var placeholder = "Type a message or commands here";
 
 // redraws the input line with current buffer text, shows placeholder when empty
 function renderInput(buffer) {

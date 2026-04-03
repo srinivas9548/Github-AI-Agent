@@ -20,7 +20,13 @@ var definition = {
 };
 
 function execute(args) {
-  var check = validateFilter(args.filter);
+  // safety: require a filter unless "all" is explicitly passed
+  if (!args.filter) {
+    log(paint("git_pull requires a repo name. Pass filter \"all\" to pull every repo.", colors.yellow));
+    return JSON.stringify({ error: "filter is required — pass a repo name, or \"all\" to pull every repo" });
+  }
+
+  var check = validateFilter(args.filter === "all" ? "" : args.filter);
   if (check.error) return check.error;
   var repos = check.repos;
   var dryRun = args.dry_run || false;
